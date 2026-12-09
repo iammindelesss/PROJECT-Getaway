@@ -8,17 +8,33 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: pspdev/pspdev:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install build deps
+        run: sudo apt-get update && sudo apt-get install -y build-essential wget git python3
+
+      - name: Install PSP SDK (pspdev)
+        run: |
+          git clone https://github.com/pspdev/pspdev.git /tmp/pspdev
+          cd /tmp/pspdev
+          export PSPDEV=/usr/local/pspdev
+          bash pspdev.sh
+          echo "PSPDEV=$PSPDEV" >> $GITHUB_ENV
+          echo "/usr/local/pspdev/bin" >> $GITHUB_PATH
+          echo "/usr/local/pspdev/psp/bin" >> $GITHUB_PATH
+
+      - name: Verify toolchain
+        run: |
+          export PATH=/usr/local/pspdev/bin:/usr/local/pspdev/psp/bin:$PATH
+          which psp-config && psp-config --pspsdk-path
+
       - name: Build
         run: |
+          export PATH=/usr/local/pspdev/bin:/usr/local/pspdev/psp/bin:$PATH
           export PSPDEV=/usr/local/pspdev
-          export PATH=$PSPDEV/bin:$PSPDEV/psp/bin:$PATH
-          make
+          make V=1
 
       - name: Upload EBOOT.PBP
         uses: actions/upload-artifact@v4
