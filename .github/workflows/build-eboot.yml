@@ -1,0 +1,37 @@
+name: Build EBOOT.PBP
+
+on:
+  push:
+    branches: [ main, kilo/** ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PSP SDK (pspdev)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential wget git
+          # Install pspdev toolchain via official installer script
+          git clone https://github.com/pspdev/pspdev.git /tmp/pspdev
+          cd /tmp/pspdev && bash pspdev.sh
+
+      - name: Build
+        env:
+          PSPDEV: /usr/local/pspdev
+          PATH: /usr/local/pspdev/bin:/usr/local/pspdev/psp/bin:${{ github.workspace }}:${{ env.PATH }}
+        run: |
+          export PSPDEV=/usr/local/pspdev
+          export PATH=$PSPDEV/bin:$PSPDEV/psp/bin:$PATH
+          make
+
+      - name: Upload EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: EBOOT
+          path: EBOOT.PBP
+          if-no-files-found: error
