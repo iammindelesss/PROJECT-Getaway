@@ -1,18 +1,16 @@
 TARGET = project_getaway
-OBJS = src/main.o src/graphics.o src/menu.o src/input.o
+OBJS = main.o
 
-CFLAGS = -O2 -G0 -Wall -Iinclude
+CFLAGS = -O2 -G0 -Wall
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS = $(CFLAGS)
 
 LIBDIR =
 LDFLAGS =
-LIBS = -lpspgu -lpspgum -lpspdisplay -lpspge -lpspctrl -lpspsdk -lc -lpspuser -lpspkernel -lpsppower
+LIBS = -lpspdebug -lpspdisplay -lpspge -lpspctrl -lpspsdk -lc -lpspuser -lpspkernel
 
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = PROJECT: Getaway
 
-PSPSDK ?= $(shell psp-config --pspsdk-path)
+PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
-
-all: $(TARGET).elf
