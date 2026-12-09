@@ -38,13 +38,21 @@ void menu_render(void) {
     gfx_clear(0xFF0A0A14);
     draw_title();
     if (state == MENU_MAIN) {
+        /* Three main characters standing together, GTA5-style lineup (right side) */
+        gfx_draw_rect(300, 95, 45, 120, 0xFF4A90D9); /* Marcus */
+        gfx_draw_rect(350, 85, 45, 130, 0xFFD94A4A); /* Diego  */
+        gfx_draw_rect(400, 100, 45, 115, 0xFF4AD97A); /* Rex    */
+        gfx_draw_text(300, 220, "MARCUS", 0xFF4A90D9);
+        gfx_draw_text(350, 220, "DIEGO",  0xFFD94A4A);
+        gfx_draw_text(405, 220, "REX",    0xFF4AD97A);
+
         int i;
         for (i = 0; i < main_n; i++) {
             unsigned int c = (i == sel) ? 0xFFFFD700 : 0xFFFFFFFF;
-            if (i == sel) gfx_draw_rect(60, 70 + i*40, 360, 30, 0x40FFFFFF);
-            gfx_draw_text(80, 78 + i*40, main_items[i], c);
+            if (i == sel) gfx_draw_rect(20, 80 + i*36, 260, 28, 0x40FFFFFF);
+            gfx_draw_text(30, 86 + i*36, main_items[i], c);
         }
-        gfx_draw_text(40, 250, "UP/DOWN navigate  X select  O back", 0xFF888888);
+        gfx_draw_text(20, 250, "UP/DOWN navigate  X select  O back", 0xFF888888);
     } else if (state == MENU_SETTINGS) {
         gfx_draw_text(60, 80, "SETTINGS", 0xFFFFD700);
         gfx_draw_text(60, 110, "Brightness: 100%", 0xFFFFFFFF);
