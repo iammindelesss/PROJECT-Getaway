@@ -11,9 +11,6 @@ LIBS = -lpspgu -lpspgum -lpspdisplay -lpspge -lpspctrl -lpspsdk -lc -lpspuser -l
 
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = PROJECT: Getaway
-PSP_EBOOT_ICON = assets/icon0.png
-PSP_EBOOT_UNKPNG = assets/pic0.png
-PSP_EBOOT_PSAR = assets/data.psar
 
 PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
