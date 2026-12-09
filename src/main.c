@@ -20,7 +20,6 @@ int main(int argc, char **argv) {
     while (running) {
         input_update(&g_input);
         menu_update();
-        if (menu_state() == MENU_EXIT) running = 0;
 
         gfx_start_frame();
         menu_render();
